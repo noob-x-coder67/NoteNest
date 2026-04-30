@@ -13,7 +13,7 @@ const NoteCard = (props) => {
       <button onClick={() => {
         props.onDelete(props.id)
       }}
-      className='text-xs text-red-400 hover:text-red-600 transition-colors'>Delete</button>
+      className='text-xs font-bold text-white transition-colors bg-red-500 hover:bg-red-600 px-3 py-2 rounded '>Delete Note</button>
     </div>
   )
 }
