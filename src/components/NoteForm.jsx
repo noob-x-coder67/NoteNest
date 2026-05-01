@@ -31,36 +31,43 @@ const NoteForm = (props) => {
 
   return (
     <div>
-      <h2 className="text-gray-700 text-xl font-bold">Add New Note</h2>
-      <form onSubmit={handleSubmit} className="bg-white rounded-2xl p-6 mt-4 shadow-sm border border-gray-200">
-        <label className="block text-gray-700 text-sm font-medium mb-2 mt-4">
-          Title
-        </label>
+      <h2 className="text-slate-800 text-lg font-semibold mb-4">
+        Add New Note
+      </h2>
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <input
           type="text"
           value={title}
-          onChange={(e)=> setTitle(e.target.value)}
-          className="w-full px-4 py-2 border border-gray-500 rounded"
+          onChange={(e) => setTitle(e.target.value)}
+          placeholder="Note Title..."
+          className="w-full px-4 py-2.5 border border-slate-300 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
         />
-        <label className="block text-gray-700 text-sm font-medium mb-2 mt-4">
-          Content
-        </label>
-
         <textarea
           name="content"
           id=""
           value={content}
-          onChange={(e)=>setContent(e.target.value)}
-          className="w-full px-4 py-2 border border-gray-500 rounded mt-2"
+          onChange={(e) => setContent(e.target.value)}
+          placeholder="Note Content..."
+          className="w-full px-4 py-2.5 border border-slate-300 rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
         ></textarea>
-        <select className="w-full px-4 py-2 border border-gray-500 rounded mt-2" value={category} onChange={(e)=>setCategory(e.target.value)}>
-          <option value="Work">Work</option>
-          <option value="Personal">Personal</option>
-          <option value="Study">Study</option>
-        </select>
-        <button className="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded mt-4">
-          Add Note
-        </button>
+        <div className="flex items-center gap-3">
+          <select
+            className="w-full px-4 py-2 border border-gray-500 rounded mt-2"
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            className="px-4 py-2.5 border border-slate-300 rounded-lg text-sm text-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          >
+            <option value="Work">Work</option>
+            <option value="Personal">Personal</option>
+            <option value="Study">Study</option>
+          </select>
+          <button
+            type="submit"
+            className="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium px-5 py-2.5 rounded-lg transition-colors"
+          >
+            Add Note
+          </button>
+        </div>
       </form>
     </div>
   );

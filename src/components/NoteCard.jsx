@@ -1,21 +1,33 @@
-import React from 'react'
-import CategoryBadge from './CategoryBadge'
+import CategoryBadge from "./CategoryBadge";
+import { Trash2 } from "lucide-react";
 
 const NoteCard = (props) => {
   return (
-    <div className='bg-white rounded-2xl p-4 shadow-sm hover:shadow-md transition-shadow border border-gray-100'>
-      <div className='flex justify-between items-center mb-3'>
-        <CategoryBadge category={props.category} />
-        <span className='text-xs text-gray-400'>{props.date}</span>
+    <div className="bg-white rounded-2xl p-5 shadow-sm hover:shadow-md transition-all border border-slate-200 flex flex-col justify-between mt-5">
+      <div>
+        <div className="flex justify-between items-center mb-3">
+          <CategoryBadge category={props.category} />
+          <span className="text-xs text-slate-400">{props.date}</span>
+        </div>
+        <h3 className="text-slate-800 font-semibold text-base mb-1">
+          {props.title}
+        </h3>
+        <p className="text-slate-500 text-sm leading-relaxed">
+          {props.content}
+        </p>
       </div>
-      <h3 className='text-gray-800 font-semibold text-base mb-1'>{props.title}</h3>
-      <p className='text-gray-500 text-sm mb-4'>{props.content}</p>
-      <button onClick={() => {
-        props.onDelete(props.id)
-      }}
-      className='text-xs font-bold text-white transition-colors bg-red-500 hover:bg-red-600 px-3 py-2 rounded '>Delete Note</button>
-    </div>
-  )
-}
 
-export default NoteCard
+      <button
+        onClick={() => {
+          props.onDelete(props.id);
+        }}
+        className="mt-4 flex items-center gap-1.5 text-xs text-red-400 hover:text-red-600 transition-colors w-fit "
+      >
+        <Trash2 size={13} />
+        Delete
+      </button>
+    </div>
+  );
+};
+
+export default NoteCard;
