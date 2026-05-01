@@ -1,10 +1,11 @@
 import React from "react";
 import NoteCard from "../components/NoteCard";
 import NoteForm from "../components/NoteForm";
+import { useNotes } from "../Context/useNotes";
 
-
-const Home = ({ notes, handleAddNote, handleDelete }) => {
-  
+const Home = () => {
+  const { notes, handleAddNote, handleDelete, loading } = useNotes();
+  if (loading) return <p className="p-8 text-slate-400">Loading...</p>;
 
   return (
     <div className="min-h-screen bg-slate-50 p-8 max-w-6xl mx-auto">

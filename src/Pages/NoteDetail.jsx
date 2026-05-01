@@ -1,8 +1,12 @@
 import { useParams, useNavigate } from "react-router-dom";
 import CategoryBadge from "../components/CategoryBadge";
 import { ArrowLeft } from "lucide-react";
+import { useNotes } from "../Context/useNotes";
 
-const NoteDetail = ({ notes }) => {
+const NoteDetail = () => {
+
+  const { notes } = useNotes();
+
   const { id } = useParams();
   const navigate = useNavigate();
   const note = notes.find((n) => n.id === Number(id));

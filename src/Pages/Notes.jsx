@@ -1,8 +1,11 @@
 import { Link } from "react-router-dom";
 import CategoryBadge from "../components/CategoryBadge";
 import { ChevronRight } from "lucide-react";
+import { useNotes } from "../Context/useNotes";
 
-const Notes = ({ notes }) => {
+
+const Notes = () => {
+  const { notes} = useNotes();
   return (
     <div className="min-h-screen bg-slate-50 p-8 max-w-screen mx-auto">
       <div className="mb-6">

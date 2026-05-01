@@ -11,7 +11,6 @@ const NoteForm = (props) => {
     if (!title || !content) return;
     
     const newNote = {
-      id: Date.now(),
       title,
       content,
       category,
@@ -52,7 +51,6 @@ const NoteForm = (props) => {
         ></textarea>
         <div className="flex items-center gap-3">
           <select
-            className="w-full px-4 py-2 border border-gray-500 rounded mt-2"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
             className="px-4 py-2.5 border border-slate-300 rounded-lg text-sm text-slate-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
