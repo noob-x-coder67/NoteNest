@@ -14,7 +14,7 @@ const NoteDetail = () => {
   if (!note) return <p className="p-8 text-slate-500">Note not found.</p>;
 
   return (
-    <div className="min-h-screen bg-slate-50 p-8 max-w-screen mx-auto">
+    <div className="min-h-screen bg-slate-50 p-8 max-w-6xl mx-auto">
       <button
         onClick={() => navigate(-1)}
         className="flex items-center gap-2 text-slate-500 hover:text-indigo-600 transition-colors text-sm mb-6"

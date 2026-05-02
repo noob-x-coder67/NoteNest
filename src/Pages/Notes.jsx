@@ -7,7 +7,7 @@ import { useNotes } from "../Context/useNotes";
 const Notes = () => {
   const { notes} = useNotes();
   return (
-    <div className="min-h-screen bg-slate-50 p-8 max-w-screen mx-auto">
+    <div className="min-h-screen bg-slate-50 p-8 max-w-6xl mx-auto">
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-slate-800">All Notes</h1>
         <p className="text-slate-500 text-sm mt-1">
