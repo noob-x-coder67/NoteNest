@@ -41,6 +41,21 @@ router.post("/", async (req, res) => {
   }
 });
 
+// PUT update note
+router.put("/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { title, content, category } = req.body;
+    const result = await pool.query(
+      "UPDATE notes SET title = $1, content = $2, category = $3 WHERE id = $4 RETURNING *",
+      [title, content, category, id],
+    );
+    res.json(result.rows[0]);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 router.delete("/:id", async (req, res) => {
   try {
     const { id } = req.params;

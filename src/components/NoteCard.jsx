@@ -1,5 +1,5 @@
 import CategoryBadge from "./CategoryBadge";
-import { Trash2 } from "lucide-react";
+import { Trash2, Pencil } from "lucide-react";
 
 const NoteCard = (props) => {
   return (
@@ -16,16 +16,25 @@ const NoteCard = (props) => {
           {props.content}
         </p>
       </div>
-
-      <button
-        onClick={() => {
-          props.onDelete(props.id);
-        }}
-        className="mt-4 flex items-center gap-1.5 text-xs text-red-400 hover:text-red-600 transition-colors w-fit "
-      >
-        <Trash2 size={13} />
-        Delete
-      </button>
+      {/* Edit button */}
+      <div className="flex  gap-5 mt-4">
+        <button
+          onClick={() => props.onEdit(props.id)}
+          className="flex gap-1.5 text-xs text-indigo-400 hover:text-indigo-600 transition-colors"
+        >
+          <Pencil size={13} />
+          Edit
+        </button>
+        <button
+          onClick={() => {
+            props.onDelete(props.id);
+          }}
+          className="flex gap-1.5 text-xs text-red-400 hover:text-red-600 transition-colors w-fit "
+        >
+          <Trash2 size={13} />
+          Delete
+        </button>
+      </div>
     </div>
   );
 };

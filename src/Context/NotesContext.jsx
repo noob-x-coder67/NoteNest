@@ -28,13 +28,23 @@ export const NoteProvider = ({ children }) => {
     setNotes([saved, ...notes]);
   };
 
+  const handleEdit = async (id, updatedNote) => {
+    const res = await fetch(`${API}/${id}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(updatedNote),
+    });
+    const updated = await res.json();
+    setNotes(notes.map((note) => (note.id === id ? updated : note)));
+  };
+
   const handleDelete = async (id) => {
     await fetch(`${API}/${id}`, { method: "DELETE" });
     setNotes(notes.filter((note) => note.id !== id));
   };
 
   return (
-    <NotesContext.Provider value={{ notes, loading, handleAdd, handleDelete }}>
+    <NotesContext.Provider value={{ notes, loading, handleAdd, handleDelete, handleEdit }}>
       {children}
     </NotesContext.Provider>
   );
